@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Novo Cálculo — Sistema IMC{% endblock %}
+
+{% block conteudo %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <strong> Novo Cálculo de Custo de Viagem</strong>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('calcular') }}" method="post">
+
+                    <div class="mb-3">
+                        <label for="distancia" class="form-label">Distância (km)</label>
+                        <input type="number" class="form-control" id="distancia" name="distancia"
+                               required step="0" min="1" max="10000" placeholder="Ex: 70">
+                        <div class="form-text">Informe a distância que deseja percorrer (km)</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="consumo" class="form-label">consumo  (km/l)</label>
+                        <input type="number" class="form-control" id="consumo" name="consumo"
+                               required step="0" min="1" max="100" placeholder="Ex: 08">
+                        <div class="form-text">Informe consumo médio do veículo (em km/l)</div>
+                    </div>
+                 
+                    <div class="mb-3">
+                        <label for="preço" class="form-label">preço do litro do combustível (em R$)</label>
+                        <input type="number" class="form-control" id="preço" name="preço"
+                               required step="0.01" min="0.50" max="200.00" placeholder="Ex: 50.00">
+                        <div class="form-text">Informe preço do litro do combustível (em R$)</div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">💾 Calcular e Salvar</button>
+                        <button type="reset" class="btn btn-outline-secondary">🔄 Limpar</button>
+                        <a href="{{ url_for('resultados') }}" class="btn btn-outline-danger">✖ Voltar</a>
+                    </div>
+
+                </form>
+            </div>            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

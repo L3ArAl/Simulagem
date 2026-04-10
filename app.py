@@ -1,21 +1,23 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect, url_for, flash
 
 app = Flask(__name__)
+app.secret_key = 'imc_secret_key_2026'
 
 
 @app.route('/')
-def pagina_inicial():
+def index():
     return render_template('index.html')
 
 
-@app.route('/sobre')
-def sobre():
-    return render_template('sobre.html')
+@app.route('/resultados')
+def resultados():
+    calculos = []
+    return render_template('resultados.html', calculos=calculos, total=len(calculos))
 
 
-@app.route('/contato')
-def contato():
-    return render_template('contato.html')
+@app.route('/calcular', methods=['GET', 'POST'])
+def calcular():
+    return render_template('formularios.html')
 
 
 if __name__ == '__main__':
